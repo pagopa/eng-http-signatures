@@ -1,11 +1,11 @@
-FROM maven:3-jdk-11-slim as buildtime
+FROM maven:3-jdk-11-slim@sha256:2cb7c73ba2fd0f7ae64cfabd99180030ec85841a1197b4ae821d21836cb0aa3b as buildtime
 
 WORKDIR /build
 COPY . .
 
 RUN mvn clean package
 
-FROM amazoncorretto:11 as runtime
+FROM amazoncorretto:11@sha256:a4d0b5f5cc6653dfd1dbdeda42095cd78e085174994abe4cf97f5e628f54107b as runtime
 
 WORKDIR /app
 
